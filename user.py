@@ -1,0 +1,54 @@
+class User:
+    def __init__(self, user_name, password):
+        self.user_name = user_name
+        self.password = password
+        
+    def check_login(self, name, pas):
+        if self.user_name == name and self.password == pas:
+            return True
+        return False
+
+  
+
+class Customer(User):
+    def __init__(self, user_name, password):
+        super().__init__(user_name, password)
+        self.role = "customer"
+        
+    
+
+
+
+class Seller(User):
+    def __init__(self, user_name, password):
+        super().__init__(user_name, password)
+        self.role = "seller"
+
+
+
+class User_Management:
+    def __init__(self):
+        self.users : list[User] = []
+        
+    def sign_up(self, name, pas, role):
+        for i in self.users:
+            if i.name == name:
+                return None
+            else:
+                if role == "customer":
+                    new_user = Customer(name, pas)
+                elif role == "seller":
+                    new_user = Seller(name, pas)
+                self.users.append(new_user)
+        return new_user
+                   
+        
+    def log_in(self, name, pas):
+        for i in self.users:
+            if i.check_login(name, pas):
+                return User
+        return None
+            
+                
+        
+    
