@@ -50,7 +50,7 @@ class User_Management:
         
     def sign_up(self, name, pas, role):
         for i in self.users:
-            if i.name == name:
+            if str(i) == name:
                 return None
         if role == "customer":
             new_user = Customer(name, pas)
